@@ -29,8 +29,44 @@
 ### 🚀 Now
 
 - **In production:** a 23-agent Claude fleet for a US direct-to-consumer apparel brand. It monitors 9 platforms (Shopify, Klaviyo, Meta/TikTok Ads, GA4), checks every claim against live data before it reaches the founder, and has a person approve every dollar of ad spend.
-- **Just shipped:** the [Calibrated Health Agent](https://github.com/kb2326/calibrated-health-agent) is public: an agent on my own health data with a web app, an eval suite and a CI gate (below).
-- **Research:** a pre-registered study of Gemma 4 coding agents, public with its paper.
+- **Just shipped:** [Alarm Investigation Copilot](https://github.com/kb2326/alarm-investigation-copilot): MCP tools plus RAG over operating procedures, with every cause and action cited.
+- **Hackathon:** [Order Kural](https://github.com/kb2326/order-kural), a voice ordering agent for small Indian wholesalers, built in three days for *India Runs on Voice* (Scaler × Wispr Flow).
+- **Finished:** five weeks of pre-registered experiments in Kaggle's Gemma 4 Developer Agent competition ([study](https://github.com/kb2326/gemma4-agent-study) and [paper](https://github.com/kb2326/gemma4-ask-or-enforce)).
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### 🚨 [Alarm Investigation Copilot](https://github.com/kb2326/alarm-investigation-copilot) <sub><img src="https://img.shields.io/badge/new-demo_video-0a7d4a?style=flat-square" alt="New, demo video"/></sub>
+An operator clicks **Investigate** on an alarm, or asks in plain English. The copilot gathers evidence from an Alarm Management API through MCP, finds the matching operating procedures with RAG, and returns **one answer where every cause and action is cited**, next to the full tool trace.
+
+- **12 read-only MCP tools** (official SDK, streamable HTTP), discovered at runtime: no hard-coded tool sequence
+- Hybrid RAG (LanceDB, RRF) over procedures; documents treated as data, not instructions
+- Answers in the **ISA-18.2** shape, and flags where API advice conflicts with the manuals
+- Degrades openly when the MCP server is down; CI with secret scanning and a clean-machine compose check
+
+[Code](https://github.com/kb2326/alarm-investigation-copilot) · [4-minute demo](https://github.com/kb2326/alarm-investigation-copilot/releases/tag/demo-v1)
+
+`MCP` `RAG` `LanceDB` `Claude SDK` `FastAPI` `React` `TypeScript`
+
+</td>
+<td width="50%" valign="top">
+
+#### 🎙️ [Order Kural](https://github.com/kb2326/order-kural) <sub><img src="https://img.shields.io/badge/hackathon-prototype-0a7d4a?style=flat-square" alt="Hackathon prototype"/></sub>
+A voice agent that turns a wholesaler's spoken, multi-message orders into a confirmed order, a GST invoice and a credit-ledger entry. **AI proposes, code decides, the owner confirms.**
+
+- Speech in, an LLM with 12 tools, speech out (Sarvam), orchestrated with **Pipecat**
+- Guards in code: nothing is saved until the owner confirms the read-back
+- Eval on 13 conversations: **12/13 fully correct, 0 wrong lines saved**; 396 tests
+- One Docker container, with a keyless sample mode anyone can run
+
+[Code](https://github.com/kb2326/order-kural) · [Write-up](https://medium.com/@karthickbalaje01/an-order-is-never-one-message-4af7903b926f) · [Demo](https://youtu.be/WvNZ_tAcksE)
+
+`Pipecat` `Sarvam` `Voice AI` `FastAPI` `SQLite` `Docker`
+
+</td>
+</tr>
+</table>
 
 <table>
 <tr>
@@ -60,8 +96,9 @@ My paper for Kaggle's **Gemma 4 Developer Agent** competition (paper track): *A 
 - Prompt rules are followed to the letter (**20/20 vs 0/25**), not in intent
 - A planning-stage gain seen in development **did not replicate**, and the paper says so
 - Every table recomputed from per-task results in a public notebook
+- Companion [agent study](https://github.com/kb2326/gemma4-agent-study): noise measured first (~3 of 30 bugs between identical runs); kept changes took practice solves from 11-12 to 16 of 30; a ₹217 LoRA adapter was dropped for being 2.2× slower
 
-[Code](https://github.com/kb2326/gemma4-ask-or-enforce) · [Reproduce the tables](https://www.kaggle.com/code/karthickbalaje/asking-vs-adding-a-stage-reproduce-tables)
+[Paper code](https://github.com/kb2326/gemma4-ask-or-enforce) · [Reproduce the tables](https://www.kaggle.com/code/karthickbalaje/asking-vs-adding-a-stage-reproduce-tables) · [Study write-up](https://medium.com/@karthickbalaje01/engineering-an-ai-coding-agent-under-pre-registered-tests-57d692027cc4)
 
 `Gemma 4` `Google ADK` `vLLM` `Kaggle` `Pre-registration` `Paired statistics`
 
@@ -159,7 +196,7 @@ Design and prototype for an agent that works across 500+ tools: a two-stage sema
 
 | | |
 |---|---|
-| **Agents** | ![Google ADK](https://img.shields.io/badge/Google_ADK-4285F4?logo=google&logoColor=white) ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white) ![MCP](https://img.shields.io/badge/Model_Context_Protocol-000000?logo=anthropic&logoColor=white) ![AG-UI](https://img.shields.io/badge/AG--UI-111111) ![Claude](https://img.shields.io/badge/Claude_SDK-D97757?logo=anthropic&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?logo=googlegemini&logoColor=white) ![Gemma](https://img.shields.io/badge/Gemma_4-4285F4?logo=google&logoColor=white) |
+| **Agents** | ![Google ADK](https://img.shields.io/badge/Google_ADK-4285F4?logo=google&logoColor=white) ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white) ![MCP](https://img.shields.io/badge/Model_Context_Protocol-000000?logo=anthropic&logoColor=white) ![AG-UI](https://img.shields.io/badge/AG--UI-111111) ![Claude](https://img.shields.io/badge/Claude_SDK-D97757?logo=anthropic&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?logo=googlegemini&logoColor=white) ![Gemma](https://img.shields.io/badge/Gemma_4-4285F4?logo=google&logoColor=white) ![Pipecat](https://img.shields.io/badge/Pipecat_(voice)-333333) |
 | **Evals & safety** | Golden sets · LLM-as-judge with human agreement · CI eval gates · red-teaming · pre-registered experiments · proper scoring rules |
 | **Retrieval & data** | Hybrid search (BM25 + vectors) · LanceDB · pgvector · corrective RAG · semantic layers for agents |
 | **Models** | PyTorch · YOLO11 segmentation · TimesFM · calibration · scikit-learn |
